@@ -155,6 +155,6 @@ $("checkoutBtn").addEventListener("click", () => {
   });
 
   window.location.href =
-    "payment.html?" + params.toString();
+    "payment.html" + params.toString();
 });
 
