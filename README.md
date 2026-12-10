@@ -1,1 +1,1 @@
-# suribura-stack.github.io
+# mimi-pastel-store

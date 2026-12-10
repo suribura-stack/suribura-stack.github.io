@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eadcfb">
+  <title>Mimi Pastel Store ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#">♡ Mimi Pastel</a>
+  <nav>
+    <a href="#home" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+    <a href="#shop" data-th="สินค้า" data-en="Shop">สินค้า</a>
+    <a href="#about" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="languageBtn">EN</button>
+    <button id="themeBtn">🌙</button>
+    <button id="musicBtn">♫</button>
+    <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">✧ DIGITAL GOODS ✧</span>
+      <h1 data-th="โลกใบเล็ก ๆ ที่เต็มไปด้วยความน่ารัก ♡"
+          data-en="A Little World Full of Love ♡">
+        โลกใบเล็ก ๆ ที่เต็มไปด้วยความน่ารัก ♡
+      </h1>
+      <p data-th="เลือกช้อปสินค้าดิจิทัลสุดคิ้วท์ เติมความสุขให้ทุกวัน"
+         data-en="Cute digital goodies to brighten your day.">
+        เลือกช้อปสินค้าดิจิทัลสุดคิ้วท์ เติมความสุขให้ทุกวัน
+      </p>
+      <a href="#shop" class="main-btn"
+         data-th="เลือกชมสินค้า ♡"
+         data-en="Explore Products ♡">เลือกชมสินค้า ♡</a>
+    </div>
+    <div class="hero-art">🎀 🌷 ☁️</div>
+  </section>
+
+  <section class="welcome">
+    <h2 data-th="ยินดีต้อนรับนะคะ ♡"
+        data-en="Welcome, lovely! ♡">ยินดีต้อนรับนะคะ ♡</h2>
+    <p data-th="สินค้าดิจิทัลน่ารัก ๆ พร้อมส่งตรงถึงคุณ"
+       data-en="Lovely digital products, made just for you.">
+      สินค้าดิจิทัลน่ารัก ๆ พร้อมส่งตรงถึงคุณ
+    </p>
+  </section>
+
+  <section class="shop section" id="shop">
+    <h2 data-th="สินค้าแนะนำ ✿" data-en="Our Collection ✿">
+      สินค้าแนะนำ ✿
+    </h2>
+    <div id="products" class="product-grid"></div>
+  </section>
+
+  <section class="about section" id="about">
+    <h2 data-th="ทำไมต้อง Mimi Pastel?" data-en="Why Mimi Pastel?">
+      ทำไมต้อง Mimi Pastel?
+    </h2>
+    <div class="features">
+      <div>💌 <p data-th="ส่งสินค้าทางอีเมล" data-en="Email Delivery">ส่งสินค้าทางอีเมล</p></div>
+      <div>🌷 <p data-th="ดาวน์โหลดได้สะดวก" data-en="Easy Downloads">ดาวน์โหลดได้สะดวก</p></div>
+      <div>💗 <p data-th="สินค้าน่ารักคัดสรร" data-en="Lovely Products">สินค้าน่ารักคัดสรร</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="cartModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" id="closeCart">✕</button>
+    <h2 data-th="ตะกร้าสินค้า 🛒" data-en="Your Cart 🛒">ตะกร้าสินค้า 🛒</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal">รวม ฿0</h3>
+
+    <div class="checkout-form">
+      <label for="customerEmail"
+        data-th="อีเมลสำหรับรับสินค้า"
+        data-en="Email for delivery">อีเมลสำหรับรับสินค้า</label>
+      <input type="email" id="customerEmail"
+        placeholder="your@email.com">
+      <button class="main-btn" id="checkoutBtn"
+        data-th="ดำเนินการชำระเงิน ♡"
+        data-en="Proceed to Payment ♡">
+        ดำเนินการชำระเงิน ♡
+      </button>
+      <p class="small-note">กรุณาตรวจสอบอีเมลให้ถูกต้องนะคะ</p>
+    </div>
+  </div>
+</div>
+
+<audio id="lofiMusic" loop preload="none">
+  <source src="assets/music/lofi.mp3" type="audio/mpeg">
+</audio>
+
+<footer>
+  <p>Made with ♡ Mimi Pastel Store</p>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
