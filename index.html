@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -29,7 +28,15 @@
 </header>
 
 <main>
+  <!-- ส่วนหน้าแรกที่เพิ่มวิดีโอพื้นหลัง -->
   <section class="hero" id="home">
+    <!-- วิดีโอเคลื่อนไหว 3D พาสเทล -->
+    <video class="hero-video" autoplay loop muted playsinline poster="hero-bg.jpg">
+      <source src="mimi-hero.mp4" type="video/mp4">
+    </video>
+    <!-- แผ่นกรองสีพาสเทลจางๆ ช่วยให้อ่านตัวหนังสือชัดขึ้น -->
+    <div class="hero-overlay"></div>
+
     <div class="hero-content">
       <span class="tag">✧ DIGITAL GOODS ✧</span>
       <h1 data-th="โลกใบเล็ก ๆ ที่เต็มไปด้วยความน่ารัก ♡"
@@ -98,13 +105,9 @@
   </div>
 </div>
 
-
-
 <audio id="lofiMusic" loop preload="none">
   <source src="lofi.mp3" type="audio/mpeg">
 </audio>
-
-
 
 <footer>
   <p>Made with ♡ Mimi Pastel Store</p>
