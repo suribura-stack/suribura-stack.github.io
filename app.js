@@ -1,4 +1,5 @@
 
+
 const products = [
   {
     id: 1,
@@ -103,6 +104,52 @@ $("languageBtn").addEventListener("click", () => {
 
   renderProducts();
   renderCart();
+});
+
+$("themeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  $("themeBtn").textContent =
+    document.body.classList.contains("dark") ? "☀️" : "🌙";
+});
+
+$("musicBtn").addEventListener("click", async () => {
+  const music = $("lofiMusic");
+
+  if (music.paused) {
+    try {
+      await music.play();
+      $("musicBtn").textContent = "♫ ON";
+    } catch {
+      alert("ไม่สามารถเปิดเพลงได้ กรุณาตรวจสอบไฟล์เพลง");
+    }
+  } else {
+    music.pause();
+    $("musicBtn").textContent = "♫";
+  }
+});
+
+$("checkoutBtn").addEventListener("click", () => {
+  const email = $("customerEmail").value.trim();
+
+  if (cart.length === 0) {
+    alert("กรุณาเลือกสินค้าก่อนนะคะ ♡");
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("กรุณากรอกอีเมลให้ถูกต้องค่ะ");
+    return;
+  }
+
+  // ขั้นตอนถัดไปจะเชื่อมระบบหลังบ้าน
+  // เพื่อสร้างคำสั่งซื้อและ PromptPay QR
+  alert("เตรียมเชื่อมต่อระบบชำระเงินในบทถัดไปค่ะ ♡");
+});
+
+renderProducts();
+renderCart();
+
 });
 
 $("themeBtn").addEventListener("click", () => {
