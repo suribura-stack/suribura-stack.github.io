@@ -105,6 +105,37 @@
   </div>
 </div>
 
+<div id="paymentModal" class="modal hidden">
+  <div class="modal-card payment-card">
+    <button class="close" id="closePayment">✕</button>
+    <h2 data-th="ชำระเงิน ♡" data-en="Payment ♡">ชำระเงิน ♡</h2>
+    <p class="payment-caption" data-th="หมายเลขคำสั่งซื้อ" data-en="Order number">หมายเลขคำสั่งซื้อ</p>
+    <strong id="paymentOrderId" class="order-number"></strong>
+    <p class="payment-caption" data-th="ยอดที่ต้องชำระ" data-en="Amount due">ยอดที่ต้องชำระ</p>
+    <strong id="paymentAmount" class="payment-amount"></strong>
+    <img id="paymentQr" class="payment-qr hidden" alt="QR Code สำหรับชำระเงิน">
+    <div id="qrMissing" class="qr-missing">กรุณาตั้งค่ารูป QR Code ของร้านใน config.js ก่อนเปิดรับชำระเงินจริงค่ะ</div>
+    <p class="small-note" data-th="โอนตามยอดที่แสดง แล้วอัปโหลดสลิปเพื่อตรวจสอบอัตโนมัติ" data-en="Transfer the exact amount, then upload your slip for automatic verification.">โอนตามยอดที่แสดง แล้วอัปโหลดสลิปเพื่อตรวจสอบอัตโนมัติ</p>
+    <label class="upload-label" for="slipFile" data-th="แนบสลิปการโอนเงิน" data-en="Upload payment slip">แนบสลิปการโอนเงิน</label>
+    <input id="slipFile" type="file" accept="image/jpeg,image/png,image/webp">
+    <img id="slipPreview" class="slip-preview hidden" alt="ตัวอย่างสลิปที่เลือก">
+    <button class="main-btn verify-btn" id="verifySlipBtn" disabled data-th="ตรวจสอบสลิป ♡" data-en="Verify Slip ♡">ตรวจสอบสลิป ♡</button>
+    <p id="paymentStatus" class="payment-status hidden" role="status"></p>
+    <div id="receiptPanel" class="receipt-panel hidden">
+      <h3>♡ Mimi Pastel Store ♡</h3>
+      <p data-th="ใบเสร็จรับเงิน" data-en="Payment receipt">ใบเสร็จรับเงิน</p>
+      <div class="receipt-line"><span data-th="เลขที่คำสั่งซื้อ" data-en="Order">เลขที่คำสั่งซื้อ</span><strong id="receiptOrder"></strong></div>
+      <div class="receipt-line"><span data-th="ยอดชำระ" data-en="Paid">ยอดชำระ</span><strong id="receiptTotal"></strong></div>
+      <div class="receipt-line"><span data-th="สถานะ" data-en="Status">สถานะ</span><strong data-th="ชำระเงินแล้ว" data-en="Paid">ชำระเงินแล้ว</strong></div>
+      <button class="receipt-print" onclick="printReceipt()" data-th="พิมพ์ใบเสร็จ" data-en="Print receipt">พิมพ์ใบเสร็จ</button>
+    </div>
+    <div id="deliveryPanel" class="delivery-panel hidden">
+      <h3 data-th="สินค้าของคุณพร้อมดาวน์โหลดแล้ว ♡" data-en="Your downloads are ready ♡">สินค้าของคุณพร้อมดาวน์โหลดแล้ว ♡</h3>
+      <div id="deliveryLinks"></div>
+    </div>
+  </div>
+</div>
+
 <audio id="lofiMusic" loop preload="none">
   <source src="lofi.mp3" type="audio/mpeg">
 </audio>
@@ -114,6 +145,7 @@
   <p>© 2026 All Rights Reserved</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
