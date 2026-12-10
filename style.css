@@ -359,10 +359,6 @@ footer {
   z-index: 2;
 }
 
-/* เพิ่มแอนิเมชันลอยนุ่มๆ ให้ไอคอน 🎀 🌷 ☁️ */
-.hero-art {
-  animation: floatArt 3s ease-in-out infinite;
-}
 
 @keyframes floatArt {
   0%, 100% { transform: translateY(0px); }
