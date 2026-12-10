@@ -128,6 +128,7 @@ $("musicBtn").addEventListener("click", async () => {
   }
 });
 
+
 $("checkoutBtn").addEventListener("click", () => {
   const email = $("customerEmail").value.trim();
 
@@ -141,11 +142,19 @@ $("checkoutBtn").addEventListener("click", () => {
     return;
   }
 
-  // ขั้นตอนถัดไปจะเชื่อมระบบหลังบ้าน
-  // เพื่อสร้างคำสั่งซื้อและ PromptPay QR
-  alert("เตรียมเชื่อมต่อระบบชำระเงินในบทถัดไปค่ะ ♡");
-});
+  const total = cart.reduce((sum, p) => sum + p.price, 0);
 
-renderProducts();
-renderCart();
+  const items = cart.map(p =>
+    language === "th" ? p.thai : p.name
+  ).join(", ");
+
+  const params = new URLSearchParams({
+    amount: total,
+    items: items,
+    email: email
+  });
+
+  window.location.href =
+    "payment.html?" + params.toString();
+});
 
