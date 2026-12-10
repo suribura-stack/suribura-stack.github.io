@@ -9,5 +9,5 @@ const STORE_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
-const SUPABASE_URL = "ใส่ Project URL";
-const SUPABASE_ANON_KEY = "ใส่ anon public key";
+const SUPABASE_URL = "https://ojnowigmrsqgsfhuvgyj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_qoS4zGzpD1LH-HWjtRjUeA_CZRRjPqR";
