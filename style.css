@@ -323,3 +323,49 @@ footer {
     padding: 50px 20px;
   }
 }
+/* จัดการพื้นที่ส่วน Hero ให้รองรับวิดีโอ */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ตั้งค่าวิดีโอให้เต็มพื้นที่พอดี */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* เลเยอร์สีขาว/ม่วงพาสเทลโปร่งแสงทับวิดีโอ เพื่อให้อ่านตัวหนังสือได้ชัดเจน */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 250, 255, 0.55); /* ปรับความทึบแสงได้ที่เลข 0.55 */
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+/* ดันข้อความและของตกแต่งให้อยู่เหนือวิดีโอ */
+.hero-content,
+.hero-art {
+  position: relative;
+  z-index: 2;
+}
+
+/* เพิ่มแอนิเมชันลอยนุ่มๆ ให้ไอคอน 🎀 🌷 ☁️ */
+.hero-art {
+  animation: floatArt 3s ease-in-out infinite;
+}
+
+@keyframes floatArt {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
