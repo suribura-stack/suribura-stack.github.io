@@ -148,3 +148,4 @@ $("checkoutBtn").addEventListener("click", () => {
 
 renderProducts();
 renderCart();
+
