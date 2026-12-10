@@ -9,5 +9,5 @@ const STORE_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
-const SUPABASE_URL = "https://ojnowigmrsqgsfhuvgyj.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_qoS4zGzpD1LH-HWjtRjUeA_CZRRjPqR";
+NEXT_PUBLIC_SUPABASE_URL=https://ojnowigmrsqgsfhuvgyj.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_qoS4zGzpD1LH-HWjtRjUeA_CZRRjPqR
